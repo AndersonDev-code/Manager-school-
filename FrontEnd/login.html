@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Gestion des Cours</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body class="bg-light d-flex align-items-center min-vh-100">
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow border-0 overflow-hidden">
+                    <div class="row g-0">
+                        <div class="col-sm-5 bg-primary text-white d-flex flex-column justify-content-center align-items-center p-4" style="background: linear-gradient(135deg, #0d6efd, #0a58ca) !important;">
+                            <i class="bi bi-shield-lock-fill display-1 mb-3"></i>
+                            <h4 class="text-center fw-bold">Academia</h4>
+                        </div>
+                        
+                        <div class="col-sm-7 p-4">
+                            <h3 class="card-title fw-bold text-dark mb-4">Connexion</h3>
+                            
+                            <form>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Type de compte</label>
+                                    <select class="form-select" id="roleSelect" onchange="toggleIpInput()">
+                                        <option value="student">Étudiant</option>
+                                        <option value="teacher">Enseignant</option>
+                                        <option value="admin">Administrateur (Serveur)</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3" id="ipGroup">
+                                    <label class="form-label fw-semibold">Adresse IP du Serveur</label>
+                                    <input type="text" class="form-control" placeholder="192.168.1.X">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Nom d'utilisateur</label>
+                                    <input type="text" class="form-control" placeholder="Ex: amadou_dev">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Mot de passe</label>
+                                    <input type="password" class="form-control" placeholder="••••••••">
+                                </div>
+
+                                <button type="submit" class="btn btn-primary w-100 fw-bold shadow-sm mt-2">
+                                    <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleIpInput() {
+            const role = document.getElementById('roleSelect').value;
+            const ipGroup = document.getElementById('ipGroup');
+            // Cache le champ IP si c'est l'admin (Serveur)
+            if (role === 'admin') {
+                ipGroup.style.display = 'none';
+            } else {
+                ipGroup.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

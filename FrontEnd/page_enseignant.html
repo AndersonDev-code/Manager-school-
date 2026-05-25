@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia - Distribution des Charges</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root { --sidebar-width: 260px; --topbar-height: 60px; --bg-light: #f8f9fa; --dark-blue: #1e293b; }
+        body { background-color: var(--bg-light); font-family: 'Segoe UI', sans-serif; }
+        .sidebar { width: var(--sidebar-width); height: 100vh; position: fixed; top: 0; left: 0; background-color: var(--dark-blue); z-index: 1000; }
+        .sidebar .nav-link { color: #94a3b8; padding: 0.8rem 1.5rem; display: flex; align-items: center; border-radius: 8px; margin: 0.2rem 1rem; font-weight: 500; text-decoration: none;}
+        .sidebar .nav-link:hover { color: #fff; background-color: rgba(255, 255, 255, 0.05); }
+        .sidebar .nav-link.active { color: #fff; background-color: #0d6efd; box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2); }
+        .topbar { height: var(--topbar-height); position: fixed; top: 0; right: 0; left: var(--sidebar-width); background-color: #fff; z-index: 999; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .main-content { margin-left: var(--sidebar-width); padding-top: calc(var(--topbar-height) + 20px); padding-left: 30px; padding-right: 30px; min-height: 100vh; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar d-flex flex-column pt-3">
+        <div class="px-4 mb-4 d-flex align-items-center"><span class="text-white fw-bold fs-5">ACADEMIA</span></div>
+        <ul class="nav flex-column mb-auto">
+            <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="bi bi-grid-1x2-fill me-3"></i> Vue d'ensemble</a></li>
+            <li class="nav-item"><a href="etudiant.html" class="nav-link"><i class="bi bi-people-fill me-3"></i> Gestion Étudiants</a></li>
+            <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-mortarboard-fill me-3"></i> Gestion Enseignants</a></li>
+            <li class="nav-item"><a href="#" class="nav-link active"><i class="bi bi-diagram-3-fill me-3"></i> Charges Horaires</a></li>
+            <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-calendar3 me-3"></i> Emploi du Temps</a></li>
+        </ul>
+    </div>
+
+    <div class="topbar d-flex align-items-center justify-content-between px-4">
+        <div><span class="text-muted small fw-semibold">Espace Enseignant</span></div>
+        <span class="badge bg-primary-subtle text-primary px-3 py-2 fw-bold">Dr. Amadou</span>
+    </div>
+
+    <div class="main-content">
+        <div class="mb-4">
+            <h4 class="fw-bold text-dark mb-1">Distribution des Charges Académiques</h4>
+            <p class="text-muted small">Sélectionnez vos matières, spécialités et types de séances.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-xl-4">
+                <div class="card border-0 shadow-sm rounded-3">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold text-dark mb-3" style="font-size: 1.1rem;">Déclarer une Charge</h5>
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">Spécialité / Filière</label>
+                                <select class="form-select">
+                                    <option>Génie Logiciel (GL)</option>
+                                    <option>Télécommunications (TEL)</option>
+                                    <option>Réseaux et Sécurité (RS)</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">Semestre</label>
+                                <select class="form-select">
+                                    <option>Semestre 1</option>
+                                    <option>Semestre 2</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">Matière (Cours)</label>
+                                <select class="form-select">
+                                    <option>Architecture des Réseaux</option>
+                                    <option>Programmation Web (PHP/Laravel)</option>
+                                    <option>Bases de Données Relationnelles</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label small fw-semibold">Nature de la séance</label>
+                                <div class="d-flex gap-3 mt-1">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="nature" id="cours" checked>
+                                        <label class="form-check-label small" for="cours">Cours</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="nature" id="td">
+                                        <label class="form-check-label small" for="td">TD</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="nature" id="tp">
+                                        <label class="form-check-label small" for="tp">TP</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100 btn-sm fw-bold"><i class="bi bi-send-fill me-2"></i>Envoyer la demande</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-8">
+                <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+                    <div class="p-3 bg-white border-bottom">
+                        <h6 class="mb-0 fw-bold text-dark">Mes Attributions Actuelles</h6>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0" style="font-size: 0.9rem;">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Filière</th>
+                                    <th>Semestre</th>
+                                    <th>Matière</th>
+                                    <th>Type</th>
+                                    <th>Volume Horaire</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge bg-secondary-subtle text-secondary">Génie Logiciel</span></td>
+                                    <td>Semestre 1</td>
+                                    <td class="fw-bold">Programmation Web</td>
+                                    <td><span class="badge bg-info text-white">TP</span></td>
+                                    <td>24h</td>
+                                    <td><span class="badge bg-success-subtle text-success">Validé</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-secondary-subtle text-secondary">Réseaux</span></td>
+                                    <td>Semestre 1</td>
+                                    <td class="fw-bold">Architecture Réseaux</td>
+                                    <td><span class="badge bg-primary text-white">Cours</span></td>
+                                    <td>30h</td>
+                                    <td><span class="badge bg-warning-subtle text-warning">En attente</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

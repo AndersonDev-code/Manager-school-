@@ -1,0 +1,268 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    background-color: #ffffff;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.left-panel {
+    flex: 1;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.brand-section {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo-box {
+    width: 75px;
+    height: 75px;
+    background-color: #165CF7;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px auto;
+    box-shadow: 0 4px 12px rgba(22, 92, 247, 0.25);
+}
+
+.logo-box svg {
+    width: 42px;
+    height: 42px;
+    fill: white;
+}
+
+.brand-name {
+    font-size: 38px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.brand-name span {
+    color: #165CF7;
+}
+
+.illustration-container {
+    max-width: 450px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.storyset-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.right-panel {
+    flex: 1.2;
+    background: linear-gradient(135deg, #264E90 0%, #0B172A 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    color: #ffffff;
+}
+
+.form-box {
+    width: 100%;
+    max-width: 520px;
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-header h2 {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+.form-header p {
+    color: #cbd5e1;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.form-group {
+    margin-bottom: 18px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.input-wrapper .icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    z-index: 2;
+}
+
+.input-wrapper .icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 13px 16px 13px 44px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 14.5px;
+    color: #1e293b;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.form-control::placeholder {
+    color: #64748b;
+    opacity: 0.7;
+}
+
+select.form-control.text-select {
+    padding-left: 16px;
+    appearance: none;
+    cursor: pointer;
+    color: #1e293b;
+}
+
+.select-arrow {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background-color: #165CF7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 10px;
+    margin-bottom: 25px;
+}
+
+.btn-submit:hover {
+    background-color: #1146c2;
+}
+
+.form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    padding-top: 10px;
+}
+
+.form-footer .footer-text {
+    color: #cbd5e1;
+}
+
+.btn-login {
+    color: #165CF7;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.btn-login:hover {
+    color: #3b82f6;
+    text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+    .left-panel {
+        display: none;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+/* Style pour le bouton œil */
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    z-index: 10;
+}
+
+.toggle-password svg {
+    width: 20px;
+    height: 20px;
+    transition: stroke 0.2s ease;
+}
+
+.toggle-password:hover svg {
+    stroke: #165CF7; /* L'œil devient bleu au survol */
+}
+
+/* On laisse de l'espace à droite dans l'input pour ne pas écrire sur l'œil */
+.input-wrapper .form-control {
+    padding-right: 44px;
+}

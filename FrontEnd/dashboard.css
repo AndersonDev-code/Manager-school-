@@ -1,0 +1,135 @@
+
+        :root {
+            --sidebar-width: 260px;
+            --topbar-height: 60px;
+            --bg-light: #f8f9fa;
+            --dark-blue: #1e293b;
+        }
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* Sidebar Fixe et Moderne */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: var(--dark-blue);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        .sidebar .nav-link {
+            color: #94a3b8;
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            border-radius: 8px;
+            margin: 0.2rem 1rem;
+            font-weight: 500;
+        }
+        .sidebar .nav-link:hover {
+            color: #fff;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        .sidebar .nav-link.active {
+            color: #fff;
+            background-color: #0d6efd;
+            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2);
+        }
+        
+        /* Topbar / Barre du haut */
+        .topbar {
+            height: var(--topbar-height);
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: var(--sidebar-width);
+            background-color: #fff;
+            z-index: 999;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        /* Zone de contenu principale */
+        .main-content {
+            background-color: var(--bg-light);
+            margin-left: var(--sidebar-width);
+            padding-top: calc(var(--topbar-height) + 20px);
+            padding-left: 30px;
+            padding-right: 30px;
+            min-height: 100vh;
+        }
+        .card, .table-responsive {
+          background-color: #ffffff !important;
+          border: 1px solid rgba(0, 0, 0, 0.05) !important; /* Une bordure presque invisible pour border l'objet */
+         }
+        .stat-card {
+            border: none;
+            border-radius: 12px;
+            transition: transform 0.2s;
+            height: 100%;
+        }
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Version compatible "Light Mode" pour la Modal */
+        #modalNouvelEmploi .modal-content {
+            background-color: #ffffff;
+            color: #1e293b;
+            border-radius: 16px;
+            border: none;
+        }
+        #modalNouvelEmploi .modal-header {
+            border-bottom: 1px solid #e2e8f0;
+            padding-top: 1.5rem;
+            padding-bottom: 1rem;
+        }
+        #modalNouvelEmploi .modal-title {
+            font-size: 1.3rem;
+            color: #1e293b;
+            width: 100%;
+            text-align: center;
+        }
+        #modalNouvelEmploi .form-label {
+            color: #64748b;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-uppercase: uppercase;
+            margin-bottom: 0.4rem;
+        }
+        #modalNouvelEmploi .form-control, 
+        #modalNouvelEmploi .form-select {
+            background-color: #f8f9fa;
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+            border-radius: 8px;
+            padding: 0.6rem 0.8rem;
+        }
+        #modalNouvelEmploi .form-control::placeholder {
+            color: #94a3b8;
+        }
+        #modalNouvelEmploi .form-control:focus, 
+        #modalNouvelEmploi .form-select:focus {
+            background-color: #ffffff;
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+            color: #1e293b;
+        }
+        #modalNouvelEmploi .btn-ajouter {
+            background-color: #0d6efd;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2);
+            transition: all 0.2s;
+        }
+        #modalNouvelEmploi .btn-ajouter:hover {
+            background-color: #0b5ed7;
+            transform: translateY(-1px);
+        }

@@ -1,4 +1,3 @@
-// connexion.js
 
 // 1. LOGIQUE DE CONNEXION (Asynchrone via AJAX/Fetch)
 const loginForm = document.getElementById('loginForm');
@@ -83,5 +82,24 @@ function togglePasswordVisibility(inputId, btn) {
         input.type = 'password';
         if (openEye) openEye.style.display = 'block';
         if (closedEye) closedEye.style.display = 'none';
+    }
+}
+
+
+// Vérifie si l'utilisateur est connecté, sinon le renvoie à la page de login
+function checkAuth() {
+    const user = localStorage.getItem('currentUser');
+    if (!user) {
+        alert("Accès refusé. Veuillez vous connecter.");
+        // Redirige vers ta page de connexion (ajuste le chemin si nécessaire)
+        window.location.href = "index.html"; 
+    }
+}
+
+// Déconnexion complète
+function logout() {
+    if (confirm("Voulez-vous vraiment vous déconnecter ?")) {
+        localStorage.removeItem('currentUser');
+        window.location.href = "index.html";
     }
 }

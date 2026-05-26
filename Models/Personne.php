@@ -1,15 +1,14 @@
 <?php
 abstract class Personne {
     protected $id;
-    protected $username;
+
     protected $password; // Stocké en clair dans l'objet pour la session/manipulation
     protected $nom;
     protected $prenom;
     protected $email;    // AJOUT : Propriété manquante
     protected $role;
 
-    public function __construct($username, $password, $nom, $prenom, $email, $role) {
-        $this->username = $username;
+    public function __construct( $password, $nom, $prenom, $email, $role) {
         $this->password = $password; // On ne hache pas immédiatement ici
         $this->nom = $nom;
         $this->prenom = $prenom;
@@ -35,8 +34,8 @@ abstract class Personne {
 }
 
 class Administrateur extends Personne {
-    public function __construct($username, $password, $nom, $prenom, $email) {
-        parent::__construct($username, $password, $nom, $prenom, $email, 'admin');
+    public function __construct( $password, $nom, $prenom, $email) {
+        parent::__construct( $password, $nom, $prenom, $email, 'admin');
     }
 
     public function inscrire($pdo) {
@@ -44,8 +43,8 @@ class Administrateur extends Personne {
         $hash = password_hash($this->password, PASSWORD_DEFAULT);
 
         // Correction : Ajout de l'email dans la requête
-        $stmt = $pdo->prepare("INSERT INTO utilisateurs (username, password, nom, prenom, email, role) VALUES (?, ?, ?, ?, ?, 'admin')");
-        $stmt->execute([$this->username, $hash, $this->nom, $this->prenom, $this->email]);
+        $stmt = $pdo->prepare("INSERT INTO utilisateurs ( password, nom, prenom, email, role) VALUES (?, ?, ?, ?, ?, 'admin')");
+        $stmt->execute([ $hash, $this->nom, $this->prenom, $this->email]);
         $id = $pdo->lastInsertId();
         
         $stmtAdmin = $pdo->prepare("INSERT INTO administrateurs (id) VALUES (?)");
@@ -68,8 +67,8 @@ class Enseignant extends Personne {
     private $matricule;
     private $specialite_id;
 
-    public function __construct($username, $password, $nom, $prenom, $email, $matricule, $specialite_id) {
-        parent::__construct($username, $password, $nom, $prenom, $email, 'enseignant');
+    public function __construct($password, $nom, $prenom, $email, $matricule, $specialite_id) {
+        parent::__construct( $password, $nom, $prenom, $email, 'enseignant');
         $this->matricule = $matricule;
         $this->specialite_id = $specialite_id;
     }
@@ -78,8 +77,8 @@ class Enseignant extends Personne {
         $hash = password_hash($this->password, PASSWORD_DEFAULT);
 
         // Correction : Ajout de l'email
-        $stmt = $pdo->prepare("INSERT INTO utilisateurs (username, password, nom, prenom, email, role) VALUES (?, ?, ?, ?, ?, 'enseignant')");
-        $stmt->execute([$this->username, $hash, $this->nom, $this->prenom, $this->email]);
+        $stmt = $pdo->prepare("INSERT INTO utilisateurs (password, nom, prenom, email, role) VALUES (?, ?, ?, ?, 'enseignant')");
+        $stmt->execute([$hash, $this->nom, $this->prenom, $this->email]);
         $id = $pdo->lastInsertId();
 
         $stmtEns = $pdo->prepare("INSERT INTO enseignants (id, matricule, specialite_id) VALUES (?, ?, ?)");
@@ -97,8 +96,8 @@ class Etudiant extends Personne {
     private $niveau;
     private $filiere_id;
 
-    public function __construct($username, $password, $nom, $prenom, $email, $matricule, $niveau, $filiere_id) {
-        parent::__construct($username, $password, $nom, $prenom, $email, 'etudiant');
+    public function __construct( $password, $nom, $prenom, $email, $matricule, $niveau, $filiere_id) {
+        parent::__construct( $password, $nom, $prenom, $email, 'etudiant');
         $this->matricule = $matricule;
         $this->niveau = $niveau;
         $this->filiere_id = $filiere_id;
@@ -108,8 +107,8 @@ class Etudiant extends Personne {
         $hash = password_hash($this->password, PASSWORD_DEFAULT);
 
         // Correction : Ajout de l'email
-        $stmt = $pdo->prepare("INSERT INTO utilisateurs (username, password, nom, prenom, email, role) VALUES (?, ?, ?, ?, ?, 'etudiant')");
-        $stmt->execute([$this->username, $hash, $this->nom, $this->prenom, $this->email]);
+        $stmt = $pdo->prepare("INSERT INTO utilisateurs ( password, nom, prenom, email, role) VALUES (?, ?, ?, ?, ?, 'etudiant')");
+        $stmt->execute([ $hash, $this->nom, $this->prenom, $this->email]);
         $id = $pdo->lastInsertId();
 
         $stmtEtud = $pdo->prepare("INSERT INTO etudiants (id, matricule, niveau, filiere_id) VALUES (?, ?, ?, ?)");

@@ -20,11 +20,13 @@ try {
     $sql = "
     CREATE TABLE IF NOT EXISTS filieres (
         id INT AUTO_INCREMENT PRIMARY KEY,
+        code VARCHAR(30) NOT NULL UNIQUE,
         nom VARCHAR(100) NOT NULL
     ) ENGINE=InnoDB;
 
     CREATE TABLE IF NOT EXISTS specialites (
         id INT AUTO_INCREMENT PRIMARY KEY,
+        code varchar(30) NOT NULL UNIQUE,
         nom VARCHAR(100) NOT NULL,
         filiere_id INT,
         FOREIGN KEY (filiere_id) REFERENCES filieres(id) ON DELETE CASCADE
@@ -32,7 +34,6 @@ try {
 
     CREATE TABLE IF NOT EXISTS utilisateurs (
         id INT AUTO_INCREMENT PRIMARY KEY,
-        username VARCHAR(50) NOT NULL UNIQUE,
         password VARCHAR(255) NOT NULL,
         nom VARCHAR(100) NOT NULL,
         email VARCHAR(100) NOT NULL UNIQUE, -- Ajout de UNIQUE pour éviter les doublons
@@ -64,6 +65,7 @@ try {
 
     CREATE TABLE IF NOT EXISTS cours (
         id INT AUTO_INCREMENT PRIMARY KEY,
+        code VARCHAR(30) NOT NULL UNIQUE,
         intitule VARCHAR(150) NOT NULL,
         enseignant_id INT,
         FOREIGN KEY (enseignant_id) REFERENCES enseignants(id) ON DELETE CASCADE
@@ -88,13 +90,12 @@ try {
         $hash = password_hash("admin123", PASSWORD_DEFAULT);
         
         // 1. Préparation de l'insertion dans utilisateurs (avec le champ email corrigé)
-        $stmtUser = $pdo->prepare("INSERT INTO utilisateurs (username, password, nom, prenom, email, role) VALUES (:username, :password, :nom, :prenom, :email, :role)");
+        $stmtUser = $pdo->prepare("INSERT INTO utilisateurs ( password, nom, prenom, email, role) VALUES (:password, :nom, :prenom, :email, :role)");
         $stmtUser->execute([
-            ':username' => 'admin',
             ':password' => $hash,
             ':nom'      => 'Admin',
             ':prenom'   => 'Principal',
-            ':email'    => 'admin@filiere.com', // Corrigé : l'email obligatoire est fourni ici
+            ':email'    => 'admin@filiere.com', 
             ':role'     => 'admin'
         ]);
         
@@ -104,8 +105,6 @@ try {
         $stmtAdmin = $pdo->prepare("INSERT INTO administrateurs (id) VALUES (:id)");
         $stmtAdmin->execute([':id' => $last_id]);
     }
-
-    // echo "Base de données et tables configurées avec succès !";
 
 } catch (PDOException $e) {
     die("Erreur de connexion/création : " . $e->getMessage());

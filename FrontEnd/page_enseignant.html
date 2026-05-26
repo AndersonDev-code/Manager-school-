@@ -14,7 +14,7 @@
         .sidebar .nav-link:hover { color: #fff; background-color: rgba(255, 255, 255, 0.05); }
         .sidebar .nav-link.active { color: #fff; background-color: #0d6efd; box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2); }
         .topbar { height: var(--topbar-height); position: fixed; top: 0; right: 0; left: var(--sidebar-width); background-color: #fff; z-index: 999; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-        .main-content { margin-left: var(--sidebar-width); padding-top: calc(var(--topbar-height) + 20px); padding-left: 30px; padding-right: 30px; min-height: 100vh; }
+        .main-content { margin-left: var(--sidebar-width); padding-top:30px; padding-left: 30px; padding-right: 30px; min-height: 100vh; }
     </style>
 </head>
 <body>
@@ -24,15 +24,10 @@
         <ul class="nav flex-column mb-auto">
             <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="bi bi-grid-1x2-fill me-3"></i> Vue d'ensemble</a></li>
             <li class="nav-item"><a href="etudiant.html" class="nav-link"><i class="bi bi-people-fill me-3"></i> Gestion Étudiants</a></li>
-            <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-mortarboard-fill me-3"></i> Gestion Enseignants</a></li>
-            <li class="nav-item"><a href="#" class="nav-link active"><i class="bi bi-diagram-3-fill me-3"></i> Charges Horaires</a></li>
+            <li class="nav-item"><a href="page_enseignant.html" class="nav-link active"><i class="bi bi-mortarboard-fill me-3"></i> Gestion Enseignants</a></li>
+            <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-diagram-3-fill me-3"></i> Charges Horaires</a></li>
             <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-calendar3 me-3"></i> Emploi du Temps</a></li>
         </ul>
-    </div>
-
-    <div class="topbar d-flex align-items-center justify-content-between px-4">
-        <div><span class="text-muted small fw-semibold">Espace Enseignant</span></div>
-        <span class="badge bg-primary-subtle text-primary px-3 py-2 fw-bold">Dr. Amadou</span>
     </div>
 
     <div class="main-content">

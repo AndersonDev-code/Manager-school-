@@ -16,7 +16,14 @@
         .sidebar .nav-link.active { color: #fff; background-color: #0d6efd; box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2); }
         
         .topbar { height: var(--topbar-height); position: fixed; top: 0; right: 0; left: var(--sidebar-width); background-color: #fff; z-index: 999; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-        .main-content { margin-left: var(--sidebar-width); padding-top: calc(var(--topbar-height) + 20px); padding-left: 30px; padding-right: 30px; min-height: 100vh; }
+        
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding-top: 30px; /* Plus besoin de calculer la hauteur de la topbar ! */
+    padding-left: 30px;
+    padding-right: 30px;
+    min-height: 100vh;
+}
     </style>
 </head>
 <body>
@@ -27,16 +34,18 @@
         </div>
         <ul class="nav flex-column mb-auto">
             <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="bi bi-grid-1x2-fill me-3"></i> Vue d'ensemble</a></li>
-            <li class="nav-item"><a href="#" class="nav-link active"><i class="bi bi-people-fill me-3"></i> Gestion Étudiants</a></li>
-            <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-mortarboard-fill me-3"></i> Gestion Enseignants</a></li>
+            <li class="nav-item"><a href="etudiant.html" class="nav-link active"><i class="bi bi-people-fill me-3"></i> Gestion Étudiants</a></li>
+            <li class="nav-item"><a href="page_enseignant.html" class="nav-link"><i class="bi bi-mortarboard-fill me-3"></i> Gestion Enseignants</a></li>
             <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-calendar3 me-3"></i> Emploi du Temps</a></li>
             <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-diagram-3-fill me-3"></i> Charges Horaires</a></li>
         </ul>
-    </div>
 
-    <div class="topbar d-flex align-items-center justify-content-between px-4">
-        <div><span class="text-muted small fw-semibold">Espace d'administration</span></div>
-        <button class="btn btn-sm btn-outline-danger"><i class="bi bi-box-arrow-right me-1"></i>Déconnexion</button>
+        <div class="p-3 border-top border-secondary border-opacity-25">
+            <button class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2 py-2 rounded-3" onclick="logout()" title="Déconnexion">
+                <i class="bi bi-box-arrow-right fs-5"></i>
+                <span class="fw-semibold small">Déconnexion</span>
+            </button>
+        </div>
     </div>
 
     <div class="main-content">
@@ -56,35 +65,47 @@
                         <form>
                             <div class="mb-3">
                                 <label class="form-label small fw-semibold">Nom complet</label>
-                                <input type="text" class="form-control" placeholder="Ex: Benzekri Saif">
+                                <input type="text" class="form-control" placeholder="Ex: M. PENDA" required>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label small fw-semibold">Numéro Matricule</label>
-                                <input type="text" class="form-control" placeholder="Ex: 24010">
+                                <label class="form-label small fw-semibold">Prenom</label>
+                                <input type="text" class="form-control" placeholder="Ex: Anderson" required>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label small fw-semibold">Filière / Spécialité</label>
+                                <label class="form-label small fw-semibold">Email</label>
+                                <input type="email" class="form-control" placeholder="Ex: Anderson@gmail.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">Filiere</label>
                                 <select class="form-select">
-                                    <option>Génie Logiciel</option>
+                                    <option value="">Génie Logiciel</option>
+                                    <option>Télécommunications</option>
+                                    <option>Réseaux & Sécurité</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">Spécialité</label>
+                                <select class="form-select">
+                                    <option value="">Génie Logiciel</option>
                                     <option>Télécommunications</option>
                                     <option>Réseaux & Sécurité</option>
                                 </select>
                             </div>
                             <div class="mb-4">
-                                <label class="form-label small fw-semibold">Nom d'utilisateur (Login)</label>
-                                <input type="text" class="form-control" placeholder="Ex: saif_dev">
-                            </div>
-                            
-                            <div class="d-grid gap-2">
-                                <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-plus-circle me-2"></i>Enregistrer</button>
-                                <div class="row g-2">
-                                    <div class="col-6">
-                                        <button type="button" class="btn btn-outline-warning btn-sm w-100 text-dark"><i class="bi bi-pencil-square me-1"></i>Modifier</button>
+                                <label class="form-label small fw-semibold">Choix du sexe</label>
+                                <div class="d-flex gap-3 mt-1">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="sexe" id="masculin" checked>
+                                        <label class="form-check-label small" for="td">Masculin</label>
                                     </div>
-                                    <div class="col-6">
-                                        <button type="button" class="btn btn-outline-danger btn-sm w-100"><i class="bi bi-trash me-1"></i>Supprimer</button>
+                                    <div class="form-check"> 
+                                        <input class="form-check-input" type="radio" name="sexe" id="feminin">
+                                        <label class="form-check-label small" for="tp">Feminin</label>
                                     </div>
                                 </div>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-plus-circle me-2"></i>Enregistrer</button>
                             </div>
                         </form>
                     </div>
@@ -115,8 +136,8 @@
                                     <td>Télécommunications</td>
                                     <td><code>saifDZ</code></td>
                                     <td class="text-end">
-                                        <button class="btn btn-sm btn-light text-primary p-1"><i class="bi bi-eye"></i></button>
-                                        <button class="btn btn-sm btn-light text-danger p-1 ms-1"><i class="bi bi-trash"></i></button>
+                                        <button class="btn btn-sm btn-light text-primary p-1"><i class="bi bi-pencil-square me-1"></i></button>
+                                        <button class="btn btn-sm btn-light text-danger p-1 ms-1"><i class="bi bi-trash me-1"></i></button>
                                     </td>
                                 </tr>
                                 <tr>
@@ -125,8 +146,8 @@
                                     <td>Génie Logiciel</td>
                                     <td><code>alana_dev</code></td>
                                     <td class="text-end">
-                                        <button class="btn btn-sm btn-light text-primary p-1"><i class="bi bi-eye"></i></button>
-                                        <button class="btn btn-sm btn-light text-danger p-1 ms-1"><i class="bi bi-trash"></i></button>
+                                        <button class="btn btn-sm btn-light text-primary p-1"><i class="bi bi-pencil-square me-1"></i></button>
+                                        <button class="btn btn-sm btn-light text-danger p-1 ms-1"><i class="bi bi-trash me-1"></i></button>
                                     </td>
                                 </tr>
                             </tbody>

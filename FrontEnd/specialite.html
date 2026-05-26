@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia - Gestion Spécialités</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="sidebar d-flex flex-column pt-3">
+        <div class="px-4 mb-4 d-flex align-items-center">
+            <i class="bi bi-mortarboard text-primary fs-3 me-2"></i>
+            <span class="text-white fw-bold fs-5 tracking-wide">ACADEMIA</span>
+        </div>
+        
+        <ul class="nav flex-column mb-auto">
+            <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="bi bi-grid-1x2-fill me-3"></i> Vue d'ensemble</a></li>
+            <li class="nav-item"><a href="etudiant.html" class="nav-link"><i class="bi bi-people-fill me-3"></i> Gestion Étudiants</a></li>
+            <li class="nav-item"><a href="page_enseignant.html" class="nav-link"><i class="bi bi-mortarboard-fill me-3"></i> Gestion Enseignants</a></li>
+            <li class="nav-item"><a href="filiere.html" class="nav-link"><i class="bi bi-tags-fill me-3"></i> Gestion Filières</a></li>
+            <li class="nav-item"><a href="specialite.html" class="nav-link active"><i class="bi bi-award-fill me-3"></i> Gestion Spécialités</a></li>
+            <li class="nav-item"><a href="emploi_de_temps.html" class="nav-link"><i class="bi bi-calendar3 me-3"></i> Emploi du Temps</a></li>
+            <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-diagram-3-fill me-3"></i> Charges Horaires</a></li>
+        </ul>
+
+        <div class="p-3 border-top border-secondary border-opacity-25">
+            <button class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2 py-2 rounded-3" onclick="logout()">
+                <i class="bi bi-box-arrow-right fs-5"></i>
+                <span class="fw-semibold small">Déconnexion</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="main-content" style="padding-top: 30px;">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h4 class="fw-bold text-dark mb-1">Gestion des Spécialités</h4>
+                <p class="text-muted small mb-0">Rattachez des spécialités de formation précises aux filières parentes.</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-lg-4">
+                <div class="card border-0 shadow-sm p-4 rounded-3 bg-white">
+                    <h5 class="fw-bold text-dark mb-3">Nouvelle Spécialité</h5>
+                    <form id="formSpecialite">
+                        <div class="mb-3">
+                            <label for="selectFiliere" class="form-label text-muted small fw-bold text-uppercase">Filière parente</label>
+                            <select class="form-select" id="selectFiliere" required>
+                                <option value="" selected disabled>Choisir la filière</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="nomSpecialite" class="form-label text-muted small fw-bold text-uppercase">Nom de la spécialité</label>
+                            <input type="text" class="form-control" id="nomSpecialite" placeholder="ex : Génie Logiciel" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="codeSpecialite" class="form-label text-muted small fw-bold text-uppercase">Code / Abbréviation</label>
+                            <input type="text" class="form-control" id="codeSpecialite" placeholder="ex : GL" required>
+                        </div>
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary py-2 fw-semibold shadow-sm"><i class="bi bi-plus-lg me-1"></i>Créer la spécialité</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-8">
+                <div class="card border-0 shadow-sm rounded-3 overflow-hidden bg-white">
+                    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                        <h6 class="mb-0 fw-bold text-dark">Spécialités par filière</h6>
+                        <div style="width: 250px;">
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                                <input type="text" class="form-control border-start-0 ps-0" id="recherche" placeholder="Rechercher une spécialité...">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Spécialité</th>
+                                    <th>Filière Parente</th>
+                                    <th class="text-end px-4">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                </tbody>
+                        </table>
+                    </div>
+
+                    <div class="card-footer bg-white d-flex justify-content-between align-items-center py-3 border-top">
+                        <span class="text-muted small" id="paginationInfo">Affichage de 0 à 0 sur 0 entrées</span>
+                        <nav aria-label="Navigation">
+                            <ul class="pagination pagination-sm mb-0" id="paginationLayout">
+                                </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bundle.min.js"></script>
+    <script src="../Backend/auth.js"></script>
+    <script>
+        checkAuth();
+
+        let editMode = false;
+        let currentEditId = null;
+
+        let allSpecialites = [];
+        let filteredSpecialites = [];
+        let currentPage = 1;
+        const rowsPerPage = 5;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadSelectFilieres();
+            loadSpecialites();
+            initSearch();
+        });
+
+        function loadSelectFilieres() {
+            fetch('/MANAGER-SCHOOL-/api/api.php?action=read_filieres')
+            .then(res => res.json())
+            .then(data => {
+                const select = document.getElementById("selectFiliere");
+                select.innerHTML = `<option value="" selected disabled>Choisir la filière</option>`;
+                data.forEach(filiere => {
+                    select.innerHTML += `<option value="${filiere.id}">${filiere.nom} (${filiere.code})</option>`;
+                });
+            });
+        }
+
+        function loadSpecialites() {
+            fetch('/MANAGER-SCHOOL-/api/api.php?action=read_specialites')
+            .then(res => res.json())
+            .then(data => {
+                allSpecialites = data;
+                filteredSpecialites = data;
+                currentPage = 1; 
+                displayTableData();
+            });
+        }
+
+        function displayTableData() {
+            const tbody = document.querySelector("table tbody");
+            tbody.innerHTML = "";
+
+            if (filteredSpecialites.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="text-center text-muted py-3">Aucune spécialité trouvée</td></tr>`;
+                document.getElementById('paginationInfo').textContent = "Affichage de 0 à 0 sur 0 entrées";
+                document.getElementById('paginationLayout').innerHTML = "";
+                return;
+            }
+
+            const startIndex = (currentPage - 1) * rowsPerPage;
+            const endIndex = Math.min(startIndex + rowsPerPage, filteredSpecialites.length);
+            const pageData = filteredSpecialites.slice(startIndex, endIndex);
+
+            pageData.forEach(spec => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="fw-bold text-primary">${spec.code}</td>
+                        <td>${spec.nom}</td>
+                        <td><span class="badge bg-secondary bg-opacity-10 text-secondary border">${spec.filiere_code}</span></td>
+                        <td class="text-end px-4">
+                            <button class="btn btn-sm btn-outline-primary me-1" onclick="initEdit(${spec.id}, '${spec.code}', '${spec.nom}', ${spec.filiere_id})"><i class="bi bi-pencil"></i></button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="deleteSpecialite(${spec.id})"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('paginationInfo').textContent = `Affichage de ${startIndex + 1} à ${endIndex} sur ${filteredSpecialites.length} entrées`;
+            setupPaginationControls();
+        }
+
+        function setupPaginationControls() {
+            const paginationUl = document.getElementById('paginationLayout');
+            paginationUl.innerHTML = "";
+
+            const totalPages = Math.ceil(filteredSpecialites.length / rowsPerPage);
+            
+            // Même s'il n'y a qu'une page, on affiche les boutons mais désactivés pour garder le visuel propre
+            // Bouton Précédent (Icône)
+            paginationUl.innerHTML += `
+                <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                    <a class="page-link" href="#" onclick="changePage(${currentPage - 1})" aria-label="Précédent">
+                        <i class="bi bi-chevron-left"></i>
+                    </a>
+                </li>
+            `;
+
+            // Numéros de pages intermédiaires
+            for (let i = 1; i <= totalPages; i++) {
+                if(totalPages > 1) { // On n'affiche les numéros que si nécessaire
+                    paginationUl.innerHTML += `
+                        <li class="page-item ${currentPage === i ? 'active' : ''}">
+                            <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+                        </li>
+                    `;
+                }
+            }
+
+            // Bouton Suivant (Icône)
+            paginationUl.innerHTML += `
+                <li class="page-item ${currentPage === totalPages || totalPages === 0 ? 'disabled' : ''}">
+                    <a class="page-link" href="#" onclick="changePage(${currentPage + 1})" aria-label="Suivant">
+                        <i class="bi bi-chevron-right"></i>
+                    </a>
+                </li>
+            `;
+        }
+
+        function changePage(page) {
+            const totalPages = Math.ceil(filteredSpecialites.length / rowsPerPage);
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            displayTableData();
+        }
+
+        function initSearch() {
+            document.getElementById('recherche').addEventListener('input', function() {
+                const filter = this.value.toLowerCase();
+                filteredSpecialites = allSpecialites.filter(spec => {
+                    return spec.code.toLowerCase().includes(filter) || 
+                           spec.nom.toLowerCase().includes(filter) ||
+                           spec.filiere_code.toLowerCase().includes(filter);
+                });
+                currentPage = 1;
+                displayTableData();
+            });
+        }
+
+        document.getElementById('formSpecialite').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const filiere_id = document.getElementById('selectFiliere').value;
+            const nom = document.getElementById('nomSpecialite').value;
+            const code = document.getElementById('codeSpecialite').value;
+            
+            const action = editMode ? 'update_specialite' : 'create_specialite';
+            const bodyData = { action, code, nom, filiere_id };
+            if(editMode) bodyData.id = currentEditId;
+
+            fetch('/MANAGER-SCHOOL-/api/api.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(bodyData)
+            })
+            .then(res => res.json())
+            .then(res => {
+                if(res.status === "success") {
+                    loadSpecialites();
+                    resetForm();
+                } else {
+                    alert(res.message);
+                }
+            });
+        });
+
+        function initEdit(id, code, nom, filiere_id) {
+            editMode = true;
+            currentEditId = id;
+            document.getElementById('selectFiliere').value = filiere_id;
+            document.getElementById('codeSpecialite').value = code;
+            document.getElementById('nomSpecialite').value = nom;
+            document.querySelector('#formSpecialite button[type="submit"]').innerHTML = `<i class="bi bi-check-lg me-1"></i>Enregistrer`;
+        }
+
+        function resetForm() {
+            editMode = false;
+            currentEditId = null;
+            document.getElementById('formSpecialite').reset();
+            document.querySelector('#formSpecialite button[type="submit"]').innerHTML = `<i class="bi bi-plus-lg me-1"></i>Créer la spécialité`;
+        }
+
+        function deleteSpecialite(id) {
+            if(confirm("Voulez-vous supprimer cette spécialité ?")) {
+                fetch('/MANAGER-SCHOOL-/api/api.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'delete_specialite', id })
+                })
+                .then(res => res.json())
+                .then(() => loadSpecialites());
+            }
+        }
+    </script>
+</body>
+</html>

@@ -97,7 +97,7 @@
             color: #64748b;
             font-weight: 600;
             font-size: 0.85rem;
-            text-uppercase: uppercase;
+            text-transform: uppercase;
             margin-bottom: 0.4rem;
         }
         #modalNouvelEmploi .form-control, 
@@ -133,3 +133,11 @@
             background-color: #0b5ed7;
             transform: translateY(-1px);
         }
+
+         /* ── Toasts ── */
+        #toast-container { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999; display: flex; flex-direction: column; gap: .5rem; }
+        .toast-msg { background: #1e293b; color: #fff; padding: .75rem 1.25rem; border-radius: 10px; font-size: .875rem; display: flex; align-items: center; gap: .6rem; box-shadow: 0 4px 20px rgba(0,0,0,.18); animation: toastIn .3s ease; min-width: 260px; }
+        .toast-msg.success { border-left: 4px solid #22c55e; }
+        .toast-msg.error   { border-left: 4px solid #ef4444; }
+        .toast-msg.warning { border-left: 4px solid #f59e0b; }
+        @keyframes toastIn { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }

@@ -58,13 +58,11 @@ try {
     FOREIGN KEY (specialite_id) REFERENCES specialites(id) ON DELETE SET NULL
     ) ENGINE=InnoDB;
 
-    CREATE TABLE IF NOT EXISTS etudiants (
+    CREATE TABLE IF NOT EXISTS enseignants (
         id INT PRIMARY KEY,
         matricule VARCHAR(50) NOT NULL UNIQUE,
-        niveau VARCHAR(20) NOT NULL,
-        filiere_id INT,
-        FOREIGN KEY (id) REFERENCES utilisateurs(id) ON DELETE CASCADE,
-        FOREIGN KEY (filiere_id) REFERENCES filieres(id) ON DELETE SET NULL
+        sexe CHAR(10) NOT NULL DEFAULT 'Masculin',
+        FOREIGN KEY (id) REFERENCES utilisateurs(id) ON DELETE CASCADE
     ) ENGINE=InnoDB;
 
     CREATE TABLE IF NOT EXISTS cours (

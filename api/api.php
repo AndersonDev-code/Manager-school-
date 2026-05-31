@@ -275,5 +275,110 @@ case 'delete_etudiant':
     }
     break;
 
+
+    // ==========================================
+    //            CRUD ENSEIGNANTS
+    // ==========================================
+    case 'read_enseignants':
+        try {
+            $stmt = $pdo->query("
+                SELECT 
+                    e.id, e.matricule, e.sexe,
+                    u.nom, u.prenom, u.email
+                FROM enseignants e
+                JOIN utilisateurs u ON e.id = u.id
+                ORDER BY e.id DESC
+            ");
+            echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
+        } catch (Exception $ex) {
+            echo json_encode(["status" => "error", "message" => "Erreur de lecture : " . $ex->getMessage()]);
+        }
+        break;
+
+    case 'create_enseignant':
+        if (
+            !empty($input['nom'])    && !empty($input['prenom']) &&
+            !empty($input['email'])  && !empty($input['sexe'])
+        ) {
+            $pdo->beginTransaction();
+            try {
+                $hash = password_hash("enseignant123", PASSWORD_DEFAULT); // Mot de passe par défaut
+
+                // 1. Insertion dans la table utilisateurs
+                $stmt = $pdo->prepare("
+                    INSERT INTO utilisateurs (nom, prenom, email, password, role)
+                    VALUES (?, ?, ?, ?, 'enseignant')
+                ");
+                $stmt->execute([
+                    $input['nom'], $input['prenom'], $input['email'], $hash
+                ]);
+                $newId = $pdo->lastInsertId();
+
+                // 2. Génération automatique du matricule (Ex: ENS260001)
+                $matricule = "ENS" . date('y') . str_pad($newId, 4, '0', STR_PAD_LEFT);
+
+                // 3. Insertion dans la table enseignants
+                $stmt = $pdo->prepare("
+                    INSERT INTO enseignants (id, matricule, sexe)
+                    VALUES (?, ?, ?)
+                ");
+                $stmt->execute([
+                    $newId, $matricule, $input['sexe']
+                ]);
+
+                $pdo->commit();
+                echo json_encode(["status" => "success", "message" => "Enseignant enregistré (Matricule : $matricule)"]);
+            } catch (Exception $ex) {
+                $pdo->rollBack();
+                echo json_encode(["status" => "error", "message" => "Cet email est probablement déjà utilisé ou une erreur est survenue."]);
+            }
+        } else {
+            echo json_encode(["status" => "error", "message" => "Tous les champs sont obligatoires"]);
+        }
+        break;
+
+    case 'update_enseignant':
+        if (!empty($input['id']) && !empty($input['nom']) && !empty($input['prenom']) && !empty($input['email']) && !empty($input['sexe'])) {
+            $pdo->beginTransaction();
+            try {
+                // 1. Mise à jour de la table commune utilisateurs
+                $stmt = $pdo->prepare("
+                    UPDATE utilisateurs SET nom = ?, prenom = ?, email = ? WHERE id = ? AND role = 'enseignant'
+                ");
+                $stmt->execute([$input['nom'], $input['prenom'], $input['email'], $input['id']]);
+
+                // 2. Mise à jour de la table enseignants
+                $stmt = $pdo->prepare("
+                    UPDATE enseignants SET sexe = ? WHERE id = ?
+                ");
+                $stmt->execute([$input['sexe'], $input['id']]);
+
+                $pdo->commit();
+                echo json_encode(["status" => "success", "message" => "Informations de l'enseignant mises à jour"]);
+            } catch (Exception $ex) {
+                $pdo->rollBack();
+                echo json_encode(["status" => "error", "message" => "Erreur lors de la modification : " . $ex->getMessage()]);
+            }
+        } else {
+            echo json_encode(["status" => "error", "message" => "Champs requis manquants pour la modification"]);
+        }
+        break;
+
+    case 'delete_enseignant':
+        if (!empty($input['id'])) {
+            try {
+                // La clé étrangère étant définie sur ON DELETE CASCADE, 
+                // la suppression dans 'utilisateurs' va nettoyer automatiquement 'enseignants'.
+                $stmt = $pdo->prepare("DELETE FROM utilisateurs WHERE id = ? AND role = 'enseignant'");
+                $stmt->execute([$input['id']]);
+                echo json_encode(["status" => "success", "message" => "Enseignant supprimé avec succès"]);
+            } catch (Exception $ex) {
+                echo json_encode(["status" => "error", "message" => "Erreur lors de la suppression : " . $ex->getMessage()]);
+            }
+        } else {
+            echo json_encode(["status" => "error", "message" => "ID de l'enseignant manquant"]);
+        }
+        break;
+
 }
 ?>

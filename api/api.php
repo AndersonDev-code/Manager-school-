@@ -91,8 +91,189 @@ switch ($action) {
         }
         break;
 
+        echo json_encode(["status" => "error", "message" => "Action non reconnue"]);
+        break;
+
+
+
+    // ==========================================
+    //         AJOUT : CRUD EMPLOIS DU TEMPS
+    // ==========================================
+    case 'read_emplois':
+        $stmt = $pdo->query("SELECT * FROM emplois ORDER BY id DESC");
+        echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
+        break;
+
+    case 'create_emploi':
+        if (
+            !empty($input['matiere']) && !empty($input['enseignant']) && !empty($input['filiere']) &&
+            !empty($input['niveau']) && !empty($input['jour']) && !empty($input['type_seance']) &&
+            !empty($input['date_cours']) && !empty($input['heure_debut']) && !empty($input['heure_fin']) &&
+            !empty($input['semestre']) && !empty($input['salle'])
+        ) {
+            $stmt = $pdo->prepare("INSERT INTO emplois (matiere, enseignant, filiere, niveau, jour, type_seance, date_cours, heure_debut, heure_fin, semestre, salle) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+            $stmt->execute([
+                $input['matiere'], $input['enseignant'], $input['filiere'],
+                $input['niveau'], $input['jour'], $input['type_seance'],
+                $input['date_cours'], $input['heure_debut'], $input['heure_fin'],
+                $input['semestre'], $input['salle']
+            ]);
+            echo json_encode(["status" => "success", "message" => "Emploi du temps créé"]);
+        } else {
+            echo json_encode(["status" => "error", "message" => "Champs manquants"]);
+        }
+        break;
+
+    case 'update_emploi':
+        if (
+            !empty($input['id']) && !empty($input['matiere']) && !empty($input['enseignant']) && 
+            !empty($input['filiere']) && !empty($input['niveau']) && !empty($input['jour']) && 
+            !empty($input['type_seance']) && !empty($input['date_cours']) && !empty($input['heure_debut']) && 
+            !empty($input['heure_fin']) && !empty($input['semestre']) && !empty($input['salle'])
+        ) {
+            $stmt = $pdo->prepare("UPDATE emplois SET matiere = ?, enseignant = ?, filiere = ?, niveau = ?, jour = ?, type_seance = ?, date_cours = ?, heure_debut = ?, heure_fin = ?, semestre = ?, salle = ? WHERE id = ?");
+            $stmt->execute([
+                $input['matiere'], $input['enseignant'], $input['filiere'],
+                $input['niveau'], $input['jour'], $input['type_seance'],
+                $input['date_cours'], $input['heure_debut'], $input['heure_fin'],
+                $input['semestre'], $input['salle'], $input['id']
+            ]);
+            echo json_encode(["status" => "success", "message" => "Emploi du temps modifié"]);
+        } else {
+            echo json_encode(["status" => "error", "message" => "Champs manquants pour la modification"]);
+        }
+        break;
+
+    case 'delete_emploi':
+        if (!empty($input['id'])) {
+            $stmt = $pdo->prepare("DELETE FROM emplois WHERE id = ?");
+            $stmt->execute([$input['id']]);
+            echo json_encode(["status" => "success", "message" => "Élément supprimé"]);
+        }
+        break;
+
+        case 'get_enseignant_list':
+            $stmt = $pdo->query("SELECT e.id, u.nom, u.prenom FROM enseignants e JOIN utilisateurs u ON e.id = u.id ORDER BY u.nom ASC");
+            echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
+            break;
     default:
         echo json_encode(["status" => "error", "message" => "Action non reconnue"]);
         break;
+
+
+        // ==========================================
+//            CRUD ÉTUDIANTS
+// ==========================================
+case 'read_etudiants':
+    $stmt = $pdo->query("
+        SELECT 
+            e.id, e.matricule, e.niveau, e.sexe,
+            e.filiere_id, e.specialite_id,
+            u.nom, u.prenom, u.email,
+            f.nom  AS filiere_nom,
+            s.nom  AS specialite_nom
+        FROM etudiants e
+        JOIN utilisateurs  u ON e.id             = u.id
+        LEFT JOIN filieres   f ON e.filiere_id    = f.id
+        LEFT JOIN specialites s ON e.specialite_id = s.id
+        ORDER BY e.id DESC
+    ");
+    echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
+    break;
+
+case 'create_etudiant':
+    if (
+        !empty($input['nom'])    && !empty($input['prenom']) &&
+        !empty($input['email'])  && !empty($input['filiere_id']) &&
+        !empty($input['niveau']) && !empty($input['sexe'])
+    ) {
+        // Transaction : on insère dans les 2 tables
+        $pdo->beginTransaction();
+        try {
+            $hash = password_hash("etudiant123", PASSWORD_DEFAULT); // MDP par défaut
+
+            // 1. Insérer dans utilisateurs
+            $stmt = $pdo->prepare("
+                INSERT INTO utilisateurs (nom, prenom, email, password, role)
+                VALUES (?, ?, ?, ?, 'etudiant')
+            ");
+            $stmt->execute([
+                $input['nom'], $input['prenom'], $input['email'], $hash
+            ]);
+            $newId = $pdo->lastInsertId();
+
+            // 2. Générer le matricule
+            $matricule = date('y') . str_pad($newId, 4, '0', STR_PAD_LEFT);
+
+            // 3. Insérer dans etudiants
+            $stmt = $pdo->prepare("
+                INSERT INTO etudiants (id, matricule, niveau, sexe, filiere_id, specialite_id)
+                VALUES (?, ?, ?, ?, ?, ?)
+            ");
+            $stmt->execute([
+                $newId, $matricule,
+                $input['niveau'], $input['sexe'],
+                $input['filiere_id'],
+                $input['specialite_id'] ?? null
+            ]);
+
+            $pdo->commit();
+            echo json_encode(["status" => "success", "message" => "Étudiant enregistré (matricule : $matricule)"]);
+        } catch (Exception $ex) {
+            $pdo->rollBack();
+            // Email déjà utilisé = erreur de contrainte UNIQUE
+            echo json_encode(["status" => "error", "message" => "Erreur : " . $ex->getMessage()]);
+        }
+    } else {
+        echo json_encode(["status" => "error", "message" => "Tous les champs sont obligatoires"]);
+    }
+    break;
+
+case 'update_etudiant':
+    if (!empty($input['id']) && !empty($input['nom']) && !empty($input['prenom']) && !empty($input['email'])) {
+        $pdo->beginTransaction();
+        try {
+            // Mettre à jour utilisateurs
+            $stmt = $pdo->prepare("
+                UPDATE utilisateurs SET nom = ?, prenom = ?, email = ? WHERE id = ?
+            ");
+            $stmt->execute([$input['nom'], $input['prenom'], $input['email'], $input['id']]);
+
+            // Mettre à jour etudiants
+            $stmt = $pdo->prepare("
+                UPDATE etudiants 
+                SET niveau = ?, sexe = ?, filiere_id = ?, specialite_id = ?
+                WHERE id = ?
+            ");
+            $stmt->execute([
+                $input['niveau'],
+                $input['sexe'],
+                $input['filiere_id'],
+                $input['specialite_id'] ?? null,
+                $input['id']
+            ]);
+
+            $pdo->commit();
+            echo json_encode(["status" => "success", "message" => "Étudiant modifié avec succès"]);
+        } catch (Exception $ex) {
+            $pdo->rollBack();
+            echo json_encode(["status" => "error", "message" => "Erreur : " . $ex->getMessage()]);
+        }
+    } else {
+        echo json_encode(["status" => "error", "message" => "Champs manquants"]);
+    }
+    break;
+
+case 'delete_etudiant':
+    if (!empty($input['id'])) {
+        // Grâce au CASCADE, supprimer dans utilisateurs suffit
+        $stmt = $pdo->prepare("DELETE FROM utilisateurs WHERE id = ?");
+        $stmt->execute([$input['id']]);
+        echo json_encode(["status" => "success", "message" => "Étudiant supprimé"]);
+    } else {
+        echo json_encode(["status" => "error", "message" => "ID manquant"]);
+    }
+    break;
+
 }
 ?>

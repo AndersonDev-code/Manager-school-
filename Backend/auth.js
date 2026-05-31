@@ -92,7 +92,7 @@ function checkAuth() {
     if (!user) {
         alert("Accès refusé. Veuillez vous connecter.");
         // Redirige vers ta page de connexion (ajuste le chemin si nécessaire)
-        window.location.href = "index.html"; 
+        window.location.href = "connexion.html"; 
     }
 }
 
@@ -100,6 +100,6 @@ function checkAuth() {
 function logout() {
     if (confirm("Voulez-vous vraiment vous déconnecter ?")) {
         localStorage.removeItem('currentUser');
-        window.location.href = "index.html";
+        window.location.href = "connexion.html";
     }
 }

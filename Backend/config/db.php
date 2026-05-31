@@ -46,12 +46,16 @@ try {
         FOREIGN KEY (id) REFERENCES utilisateurs(id) ON DELETE CASCADE
     ) ENGINE=InnoDB;
 
-    CREATE TABLE IF NOT EXISTS enseignants (
-        id INT PRIMARY KEY,
-        matricule VARCHAR(50) NOT NULL UNIQUE,
-        specialite_id INT,
-        FOREIGN KEY (id) REFERENCES utilisateurs(id) ON DELETE CASCADE,
-        FOREIGN KEY (specialite_id) REFERENCES specialites(id) ON DELETE SET NULL
+    CREATE TABLE IF NOT EXISTS etudiants (
+    id            INT PRIMARY KEY,
+    matricule     VARCHAR(50) NOT NULL UNIQUE,
+    niveau        VARCHAR(20) NOT NULL,
+    sexe          CHAR(10) NOT NULL DEFAULT 'Masculin',
+    filiere_id    INT,
+    specialite_id INT,
+    FOREIGN KEY (id) REFERENCES utilisateurs(id) ON DELETE CASCADE,
+    FOREIGN KEY (filiere_id)    REFERENCES filieres(id)    ON DELETE SET NULL,
+    FOREIGN KEY (specialite_id) REFERENCES specialites(id) ON DELETE SET NULL
     ) ENGINE=InnoDB;
 
     CREATE TABLE IF NOT EXISTS etudiants (
@@ -79,6 +83,22 @@ try {
         heure_fin TIME NOT NULL,
         salle VARCHAR(50) NOT NULL,
         FOREIGN KEY (cours_id) REFERENCES cours(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB;
+
+
+    CREATE TABLE IF NOT EXISTS emplois (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        matiere VARCHAR(255) NOT NULL,
+        enseignant VARCHAR(255) NOT NULL,
+        filiere VARCHAR(255) NOT NULL,
+        niveau VARCHAR(50) NOT NULL,
+        jour VARCHAR(50) NOT NULL,
+        type_seance VARCHAR(50) NOT NULL,
+        date_cours DATE NOT NULL,
+        heure_debut TIME NOT NULL,
+        heure_fin TIME NOT NULL,
+        semestre VARCHAR(50) NOT NULL,
+        salle VARCHAR(100) NOT NULL
     ) ENGINE=InnoDB;
     ";
 
@@ -109,4 +129,5 @@ try {
 } catch (PDOException $e) {
     die("Erreur de connexion/création : " . $e->getMessage());
 }
+
 ?>

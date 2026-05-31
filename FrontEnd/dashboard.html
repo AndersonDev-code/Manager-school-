@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="dashboard.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-    
 </head>
 <body>
 
@@ -30,12 +29,12 @@
             </li>
             <li class="nav-item">
                 <a href="filiere.html" class="nav-link">
-                    <i class="bi bi-tags-fill me-3"></i> Gestion Filieres
+                    <i class="bi bi-tags-fill me-3"></i> Gestion Filières
                 </a>
             </li>
              <li class="nav-item">
                 <a href="specialite.html" class="nav-link">
-                    <i class="bi bi-award-fill me-3"></i> Gestion Filieres
+                    <i class="bi bi-award-fill me-3"></i> Gestion Spécialités
                 </a>
             </li>
             <li class="nav-item">
@@ -64,13 +63,6 @@
     </div>
 
     <div class="topbar d-flex align-items-center justify-content-end px-4">
-        <!-- <div class="search-bar w-25">
-            <div class="input-group input-group-sm">
-                <span class="input-group-text bg-light border-0"><i class="bi bi-search text-muted"></i></span>
-                <input type="text" class="form-control bg-light border-0" placeholder="Recherche rapide...">
-            </div>
-        </div>
-         -->
         <div class="d-flex align-items-center border-start ps-3" style="height: 70%;">
             <div class="text-end me-3">
                 <p class="mb-0 small fw-bold text-dark" id="connectedAdminName">Administrateur</p>
@@ -90,7 +82,7 @@
                 <h4 class="fw-bold text-dark mb-1">Tableau de Bord Principal</h4>
                 <p class="text-muted small mb-0">Statistiques globales de l'établissement en temps réel.</p>
             </div>
-            <button class="btn btn-sm btn-primary shadow-sm px-3 py-2 rounded-3" data-bs-toggle="modal" data-bs-target="#modalNouvelEmploi">
+            <button class="btn btn-sm btn-primary shadow-sm px-3 py-2 rounded-3" data-bs-toggle="modal" data-bs-target="#modalNouvelEmploi" onclick="resetForm()">
                 <i class="bi bi-plus-lg me-1"></i>Nouvel Emploi de temps
             </button>
         </div>
@@ -154,7 +146,7 @@
             <div class="search-bar" style="width: 300px;">
                 <div class="input-group shadow-sm">
                     <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
-                    <input type="text" class="form-control border-start-0 ps-0" placeholder="Recherche rapide...">
+                    <input type="text" class="form-control border-start-0 ps-0" id="recherche" placeholder="Rechercher une modification...">
                 </div>
             </div>
         </div>
@@ -171,23 +163,19 @@
                             <th>Enseignant</th>
                             <th>Filière / Niveau</th>
                             <th>Salle</th>
-                        </tr>
+                            <th class="text-end px-4">Actions</th> </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="fw-bold">Réseaux TCP/IP</td>
-                            <td>M. Amadou</td>
-                            <td>Génie Logiciel L3</td>
-                            <td><span class="badge bg-light text-dark border">Amphi A</span></td>
-                        </tr>
-                        <tr>
-                            <td class="fw-bold">Algorithmique Avancée</td>
-                            <td>Mme. Ngono</td>
-                            <td>Télécommunications L1</td>
-                            <td><span class="badge bg-light text-dark border">Labo 2</span></td>
-                        </tr>
-                    </tbody>
+                        </tbody>
                 </table>
+            </div>
+
+            <div class="card-footer bg-white d-flex justify-content-between align-items-center py-3 border-top">
+                <span class="text-muted small" id="paginationInfo">Affichage de 0 à 0 sur 0 entrées</span>
+                <nav aria-label="Navigation">
+                    <ul class="pagination pagination-sm mb-0" id="paginationLayout">
+                        </ul>
+                </nav>
             </div>
         </div>
     </div>
@@ -201,7 +189,6 @@
                 </div>
                 <form id="formNouvelEmploi">
                     <div class="modal-body">
-                        
                         <div class="row g-3 mb-3">
                             <div class="col-6">
                                 <label for="matiere" class="form-label">Matière</label>
@@ -209,7 +196,9 @@
                             </div>
                             <div class="col-6">
                                 <label for="enseignant" class="form-label">Enseignant</label>
-                                <input type="text" class="form-control" id="enseignant" placeholder="ex : Mme Sophie" required>
+                                <select name="" id="enseignant" class="form-select" required>
+                                    <option value="" selected disabled> nom du prof</option>
+                                </select>
                             </div>
                         </div>
 
@@ -268,19 +257,24 @@
                             </div>
                         </div>
 
-                        <div class="mb-4">
-                            <label for="semestre" class="form-label">Semestre</label>
-                            <select class="form-select" id="semestre" required>
-                                <option value="" selected disabled>Sélectionner un semestre</option>
-                                <option value="S1">Semestre 1</option>
-                                <option value="S2">Semestre 2</option>
-                            </select>
+                        <div class="row g-3 mb-4">
+                            <div class="col-6">
+                                <label for="semestre" class="form-label">Semestre</label>
+                                <select class="form-select" id="semestre" required>
+                                    <option value="" selected disabled>Sélectionner un semestre</option>
+                                    <option value="S1">Semestre 1</option>
+                                    <option value="S2">Semestre 2</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label for="salle" class="form-label">Salle</label>
+                                <input type="text" class="form-control" id="salle" placeholder="ex : Amphi A" required>
+                            </div>
                         </div>
 
                         <div class="d-grid gap-2 pt-2">
-                            <button type="submit" class="btn btn-ajouter shadow">Ajouter</button>
+                            <button type="submit" id="btnSubmitForm" class="btn btn-primary shadow py-2 fw-semibold">Ajouter</button>
                         </div>
-
                     </div>
                 </form>
             </div>
@@ -292,21 +286,249 @@
     <script>
         checkAuth();
 
+        let allEmplois = [];
+        let filteredEmplois = [];
+        let currentPage = 1;
+        const rowsPerPage = 5;
+
+        let editMode = false;
+        let currentEditId = null;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadEmplois();
+            loadEnseignantsSelect();
+            initSearch();
+        });
+
+        // ==========================================
+        // READ : Charger les emplois du temps depuis l'API
+        // ==========================================
+        function loadEmplois() {
+            fetch('/MANAGER-SCHOOL-/api/api.php?action=read_emplois')
+            .then(res => res.json())
+            .then(data => {
+                allEmplois = data;
+                filteredEmplois = [...allEmplois];
+                displayTableData();
+            })
+            .catch(err => console.error("Erreur de chargement :", err));
+        }
+
+        function loadEnseignantsSelect() {
+          fetch('/MANAGER-SCHOOL-/api/api.php?action=get_enseignant_list')
+           .then(res => res.json())
+           .then(enseignants => {
+               const selectEnseignant = document.getElementById('enseignant');
+        
+              // Vider et réinitialiser le select
+              selectEnseignant.innerHTML = '<option value="" selected disabled>Sélectionner un enseignant</option>';
+        
+              // Remplir avec les données de la BD
+              enseignants.forEach(ens => {
+              const nomComplet = `${ens.nom} ${ens.prenom}`;
+              selectEnseignant.innerHTML += `<option value="${nomComplet}">${nomComplet}</option>`;
+            });
+        })
+        .catch(err => {
+         console.error("Erreur de chargement des enseignants :", err);
+         document.getElementById('enseignant').innerHTML = '<option value="" disabled>Erreur de chargement</option>';
+        });
+       }
+
+
+
+        // Affichage dynamique et pagination
+        function displayTableData() {
+            const tbody = document.querySelector("table tbody");
+            tbody.innerHTML = "";
+
+            if (filteredEmplois.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-3">Aucun emploi du temps trouvé</td></tr>`;
+                document.getElementById('paginationInfo').textContent = "Affichage de 0 à 0 sur 0 entrées";
+                document.getElementById('paginationLayout').innerHTML = "";
+                return;
+            }
+
+            const startIndex = (currentPage - 1) * rowsPerPage;
+            const endIndex = Math.min(startIndex + rowsPerPage, filteredEmplois.length);
+            const pageData = filteredEmplois.slice(startIndex, endIndex);
+
+            pageData.forEach(emp => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="fw-bold">${emp.matiere} <small class="text-muted d-block">${emp.type_seance} - Semestre ${emp.semestre}</small></td>
+                        <td>${emp.enseignant}</td>
+                        <td>${emp.filiere} <span class="badge bg-secondary bg-opacity-10 text-secondary border ms-1">${emp.niveau}</span></td>
+                        <td><span class="badge bg-light text-dark border">${emp.salle}</span><small class="text-muted d-block">${emp.jour} (${emp.heure_debut} - ${emp.heure_fin})</small></td>
+                        <td class="text-end px-4">
+                            <button class="btn btn-sm btn-outline-primary me-1" onclick="initEdit(${emp.id})"><i class="bi bi-pencil"></i></button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="deleteEmploi(${emp.id})"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('paginationInfo').textContent = `Affichage de ${startIndex + 1} à ${endIndex} sur ${filteredEmplois.length} entrées`;
+            setupPaginationControls();
+        }
+
+        function setupPaginationControls() {
+            const paginationUl = document.getElementById('paginationLayout');
+            paginationUl.innerHTML = "";
+            const totalPages = Math.ceil(filteredEmplois.length / rowsPerPage);
+
+            paginationUl.innerHTML += `
+                <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                    <a class="page-link" href="#" onclick="changePage(${currentPage - 1})"><i class="bi bi-chevron-left"></i></a>
+                </li>
+            `;
+
+            for (let i = 1; i <= totalPages; i++) {
+                if (totalPages > 1) {
+                    paginationUl.innerHTML += `
+                        <li class="page-item ${currentPage === i ? 'active' : ''}">
+                            <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+                        </li>
+                    `;
+                }
+            }
+
+            paginationUl.innerHTML += `
+                <li class="page-item ${currentPage === totalPages || totalPages === 0 ? 'disabled' : ''}">
+                    <a class="page-link" href="#" onclick="changePage(${currentPage + 1})"><i class="bi bi-chevron-right"></i></a>
+                </li>
+            `;
+        }
+
+        function changePage(page) {
+            const totalPages = Math.ceil(filteredEmplois.length / rowsPerPage);
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            displayTableData();
+        }
+
+        // Barre de recherche temps réel
+        function initSearch() {
+            document.getElementById('recherche').addEventListener('input', function() {
+                const filter = this.value.toLowerCase();
+                filteredEmplois = allEmplois.filter(emp => {
+                    return emp.matiere.toLowerCase().includes(filter) || 
+                           emp.enseignant.toLowerCase().includes(filter) ||
+                           emp.filiere.toLowerCase().includes(filter) ||
+                           emp.salle.toLowerCase().includes(filter);
+                });
+                currentPage = 1;
+                displayTableData();
+            });
+        }
+
+        // ==========================================
+        // CREATE & UPDATE : Soumission du Formulaire
+        // ==========================================
         document.getElementById('formNouvelEmploi').addEventListener('submit', function(e) {
             e.preventDefault();
             
-            const matiere = document.getElementById('matiere').value;
-            const enseignant = document.getElementById('enseignant').value;
-            const filiere = document.getElementById('filiere').value;
+            const action = editMode ? 'update_emploi' : 'create_emploi';
+            const bodyData = {
+                action: action,
+                matiere: document.getElementById('matiere').value,
+                enseignant: document.getElementById('enseignant').value,
+                filiere: document.getElementById('filiere').value,
+                niveau: document.getElementById('niveau').value,
+                jour: document.getElementById('jour').value,
+                type_seance: document.getElementById('type_seance').value,
+                date_cours: document.getElementById('date_cours').value,
+                heure_debut: document.getElementById('heure_debut').value,
+                heure_fin: document.getElementById('heure_fin').value,
+                semestre: document.getElementById('semestre').value,
+                salle: document.getElementById('salle').value
+            };
 
-            console.log("Données saisies :", { matiere, enseignant, filiere });
+            if (editMode) bodyData.id = currentEditId;
 
-            const modalElement = document.getElementById('modalNouvelEmploi');
-            const modalInstance = bootstrap.Modal.getInstance(modalElement);
-            modalInstance.hide();
+            fetch('/MANAGER-SCHOOL-/api/api.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(bodyData)
+            })
+            .then(res => res.json())
+            .then(res => {
+                if(res.status === "success") {
+                    // Fermer la modal proprement via Bootstrap instance
+                    const modalElement = document.getElementById('modalNouvelEmploi');
+                    const modalInstance = bootstrap.Modal.getInstance(modalElement) || new bootstrap.Modal(modalElement);
+                    modalInstance.hide();
 
-            this.reset();
+                    loadEmplois(); // Recharger la table
+                    resetForm();   // Nettoyer les champs
+                } else {
+                    alert(res.message);
+                }
+            })
+            .catch(err => console.error("Erreur serveur :", err));
         });
+
+        // Préparation du formulaire pour la modification (Edit)
+function initEdit(id) {
+    // Retrouver l'objet complet depuis le tableau en mémoire
+    const emp = allEmplois.find(e => e.id == id);
+    if (!emp) return;
+
+    editMode = true;
+    currentEditId = emp.id;
+
+    // Remplissage des inputs
+    document.getElementById('matiere').value = emp.matiere;
+    document.getElementById('enseignant').value = emp.enseignant;
+    document.getElementById('filiere').value = emp.filiere;
+    document.getElementById('niveau').value = emp.niveau;
+    document.getElementById('jour').value = emp.jour;
+    document.getElementById('type_seance').value = emp.type_seance;
+    document.getElementById('date_cours').value = emp.date_cours;
+    document.getElementById('heure_debut').value = emp.heure_debut;
+    document.getElementById('heure_fin').value = emp.heure_fin;
+    document.getElementById('semestre').value = emp.semestre;
+    document.getElementById('salle').value = emp.salle;
+
+    // Changement visuel
+    document.getElementById('modalNouvelEmploiLabel').textContent = "Modifier l'emploi du temps";
+    document.getElementById('btnSubmitForm').textContent = "Enregistrer les modifications";
+
+    // Ouvrir la modal
+    const modalElement = document.getElementById('modalNouvelEmploi');
+    const modalInstance = bootstrap.Modal.getOrCreateInstance(modalElement);
+    modalInstance.show();
+}
+
+        // Remise à zéro complète
+        function resetForm() {
+            editMode = false;
+            currentEditId = null;
+            document.getElementById('formNouvelEmploi').reset();
+            document.getElementById('modalNouvelEmploiLabel').textContent = "Ajout d'un emploi du temps";
+            document.getElementById('btnSubmitForm').textContent = "Ajouter";
+        }
+
+        // ==========================================
+        // DELETE : Suppression d'un cours
+        // ==========================================
+        function deleteEmploi(id) {
+            if(confirm("Voulez-vous vraiment supprimer cet élément de l'emploi du temps ?")) {
+                fetch('/MANAGER-SCHOOL-/api/api.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'delete_emploi', id: id })
+                })
+                .then(res => res.json())
+                .then(res => {
+                    if(res.status === "success") {
+                        loadEmplois();
+                    } else {
+                        alert(res.message);
+                    }
+                });
+            }
+        }
     </script>
 </body>
 </html>

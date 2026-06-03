@@ -380,5 +380,37 @@ case 'delete_etudiant':
         }
         break;
 
+
+        // ==========================================
+    //          STATISTIQUES DASHBOARD
+    // ==========================================
+    case 'get_dashboard_stats':
+        try {
+            // Compter les étudiants
+            $totalEtudiants = $pdo->query("SELECT COUNT(*) FROM etudiants")->fetchColumn();
+
+            // Compter les enseignants
+            $totalEnseignants = $pdo->query("SELECT COUNT(*) FROM enseignants")->fetchColumn();
+
+            // Compter les cours programmés dans l'emploi du temps
+            $totalEmplois = $pdo->query("SELECT COUNT(*) FROM emplois")->fetchColumn();
+
+            // Compter les spécialités
+            $totalSpecialites = $pdo->query("SELECT COUNT(*) FROM specialites")->fetchColumn();
+
+            echo json_encode([
+                "status" => "success",
+                "stats" => [
+                    "etudiants" => $totalEtudiants,
+                    "enseignants" => $totalEnseignants,
+                    "emplois" => $totalEmplois,
+                    "specialites" => $totalSpecialites
+                ]
+            ]);
+        } catch (Exception $ex) {
+            echo json_encode(["status" => "error", "message" => $ex->getMessage()]);
+        }
+        break;
+
 }
 ?>

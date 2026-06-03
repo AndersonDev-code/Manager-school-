@@ -22,14 +22,20 @@
             border: none;
             border-radius: 6px;
             background-color: #edf2f9;
+            transition: transform 0.2s;
+        }
+        .timetable-card:hover {
+            transform: scale(1.02);
         }
         .time-col {
             background-color: #f1f5f9;
             font-weight: bold;
             color: #475569;
-            width: 100px;
+            width: 120px;
             text-align: center;
         }
+        /* Style du loader */
+        #loadingOverlay { display: none; text-align: center; padding: 3rem; }
     </style>
 </head>
 <body>
@@ -37,18 +43,16 @@
     <div class="sidebar d-flex flex-column pt-3">
         <div class="px-4 mb-4 d-flex align-items-center"><span class="text-white fw-bold fs-5">ACADEMIA</span></div>
         <ul class="nav flex-column mb-auto">
-            <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-grid-1x2-fill me-3"></i> Vue d'ensemble</a></li>
-            <li class="nav-item"><a href="#" class="nav-link"><i class="bi bi-calendar3 me-3"></i> Emploi du Temps</a></li>
+            <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="bi bi-grid-1x2-fill me-3"></i> Vue d'ensemble</a></li>
+            <li class="nav-item"><a href="emploi_de_temps.html" class="nav-link active"><i class="bi bi-calendar3 me-3"></i> Emploi du Temps</a></li>
         </ul>
     </div>
 
     <div class="topbar d-flex align-items-center justify-content-between px-4">
         <div class="d-flex align-items-center gap-2">
-            <label class="small fw-bold text-muted mb-0">Filtre d'affichage :</label>
-            <select class="form-select form-select-sm border-0 bg-light fw-bold text-dark" style="width: 200px;">
-                <option>Génie Logiciel L3</option>
-                <option>Télécommunications L1</option>
-            </select>
+            <label class="small fw-bold text-muted mb-0">Filière / Niveau :</label>
+            <select class="form-select form-select-sm border-0 bg-light fw-bold text-dark" id="filiereFilter" style="width: 250px;">
+                </select>
         </div>
         <button class="btn btn-sm btn-dark" onclick="window.print()"><i class="bi bi-printer-fill me-1"></i> Imprimer le PDF</button>
     </div>
@@ -62,11 +66,16 @@
         </div>
 
         <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
-            <div class="table-responsive">
-                <table class="table table-bordered align-middle mb-0 text-center" style="table-layout: fixed; min-width: 800px;">
+            <div id="loadingOverlay">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p class="text-muted small mt-2 mb-0">Récupération des données du planning...</p>
+            </div>
+
+            <div class="table-responsive" id="tableContainer">
+                <table class="table table-bordered align-middle mb-0 text-center" style="table-layout: fixed; min-width: 900px;">
                     <thead class="table-light">
                         <tr>
-                            <th style="width: 120px;">Heures</th>
+                            <th style="width: 130px;">Heures</th>
                             <th>Lundi</th>
                             <th>Mardi</th>
                             <th>Mercredi</th>
@@ -75,50 +84,125 @@
                             <th>Samedi</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td class="time-col py-4">08:00<br><span class="small fw-normal">10:00</span></td>
-                            <td>
-                                <div class="timetable-card p-2 text-start shadow-sm">
-                                    <div class="fw-bold text-primary small" style="font-size: 0.8rem;">INF302 - PHP Web</div>
-                                    <div class="text-dark fw-semibold" style="font-size: 0.75rem;"><i class="bi bi-person me-1"></i>M. Amadou</div>
-                                    <div class="text-muted" style="font-size: 0.7rem;"><i class="bi bi-geo-alt me-1"></i>Salle Labo 2</div>
-                                </div>
-                            </td>
-                            <td>—</td>
-                            <td>
-                                <div class="timetable-card p-2 text-start shadow-sm" style="border-left-color: #2ec4b6 !important; background-color: #e6f9f7;">
-                                    <div class="fw-bold text-success small" style="font-size: 0.8rem;">TEL301 - Réseaux</div>
-                                    <div class="text-dark fw-semibold" style="font-size: 0.75rem;"><i class="bi bi-person me-1"></i>Dr. Ngono</div>
-                                    <div class="text-muted" style="font-size: 0.7rem;"><i class="bi bi-geo-alt me-1"></i>Amphi A</div>
-                                </div>
-                            </td>
-                            <td>—</td>
-                            <td>—</td>
-                            <td>—</td>
-                        </tr>
-                        
-                        <tr>
-                            <td class="time-col py-4">10:15<br><span class="small fw-normal">12:15</span></td>
-                            <td>—</td>
-                            <td>
-                                <div class="timetable-card p-2 text-start shadow-sm">
-                                    <div class="fw-bold text-primary small" style="font-size: 0.8rem;">INF302 - PHP (TD)</div>
-                                    <div class="text-dark fw-semibold" style="font-size: 0.75rem;"><i class="bi bi-person me-1"></i>M. Amadou</div>
-                                    <div class="text-muted" style="font-size: 0.7rem;"><i class="bi bi-geo-alt me-1"></i>Salle 104</div>
-                                </div>
-                            </td>
-                            <td>—</td>
-                            <td>—</td>
-                            <td>—</td>
-                            <td>—</td>
-                        </tr>
-                    </tbody>
+                    <tbody id="timetableBody">
+                        </tbody>
                 </table>
             </div>
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ─── Configuration de l'API ──────────────────────────────────
+    const API_URL = '/MANAGER-SCHOOL-/api/api.php';
+    let rawEvents = []; 
+
+    // Vos créneaux de référence
+    const timeSlots = [
+        { start: "08:00", end: "10:00", label: "08:00<br><span class='small fw-normal'>10:00</span>" },
+        { start: "10:15", end: "12:15", label: "10:15<br><span class='small fw-normal'>12:15</span>" },
+        { start: "13:00", end: "15:00", label: "13:00<br><span class='small fw-normal'>15:00</span>" },
+        { start: "15:15", end: "17:15", label: "15:15<br><span class='small fw-normal'>17:15</span>" }
+    ];
+
+    const daysOfWeek = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+    const borderColors = ["#0d6efd", "#2ec4b6", "#ff9f1c", "#e71d36", "#9b5de5"];
+    const bgColors     = ["#edf2f9", "#e6f9f7", "#fff6e6", "#ffebee", "#f5edff"];
+
+    document.addEventListener("DOMContentLoaded", () => {
+        fetchTimetableData();
+        document.getElementById("filiereFilter").addEventListener("change", buildGrid);
+    });
+
+    function fetchTimetableData() {
+        document.getElementById("loadingOverlay").style.display = "block";
+        document.getElementById("tableContainer").style.opacity = "0.5";
+
+        fetch(`${API_URL}?action=read_emplois`)
+            .then(res => res.json())
+            .then(data => {
+                rawEvents = data;
+                populateFilterOptions(data);
+                buildGrid();
+            })
+            .catch(err => console.error("Erreur :", err))
+            .finally(() => {
+                document.getElementById("loadingOverlay").style.display = "none";
+                document.getElementById("tableContainer").style.opacity = "1";
+            });
+    }
+
+    function populateFilterOptions(data) {
+        const filterSelect = document.getElementById("filiereFilter");
+        const uniqueSections = [...new Set(data.map(item => `${item.filiere} ${item.niveau}`.trim()))];
+        
+        if(uniqueSections.length === 0) {
+            filterSelect.innerHTML = '<option value="">Aucune classe trouvée</option>';
+            return;
+        }
+        filterSelect.innerHTML = uniqueSections.map(section => 
+            `<option value="${section}">${section}</option>`
+        ).join('');
+    }
+
+    // ─── FONCTION CORRECTRICE DE SÉCURITÉ HORAIRE ─────────────────
+    // Permet de placer "10:00" dans le créneau de "10:15" s'il y a un léger décalage
+    function isCourseInSlot(courseStart, slotStart, slotEnd) {
+        const cStart = courseStart.substring(0, 5); // ex: "10:00"
+        
+        // Si ça commence pile au début ou pendant le créneau, on valide
+        return (cStart >= slotStart && cStart < slotEnd) || 
+               (slotStart >= cStart && slotStart < slotEnd && slotStart.substring(0,2) === cStart.substring(0,2));
+    }
+
+    function buildGrid() {
+        const tbody = document.getElementById("timetableBody");
+        const selectedSection = document.getElementById("filiereFilter").value;
+
+        const filteredEvents = rawEvents.filter(item => {
+            const currentSection = `${item.filiere} ${item.niveau}`.trim();
+            return currentSection === selectedSection;
+        });
+
+        let htmlGrid = "";
+
+        timeSlots.forEach(slot => {
+            htmlGrid += `<tr>`;
+            htmlGrid += `<td class="time-col py-4">${slot.label}</td>`;
+
+            daysOfWeek.forEach(day => {
+                // Recherche tolérante basée sur notre nouvelle fonction
+                const course = filteredEvents.find(e => 
+                    e.jour.trim().toLowerCase() === day.toLowerCase() && 
+                    isCourseInSlot(e.heure_debut, slot.start, slot.end)
+                );
+
+                if (course) {
+                    const colorIdx = course.matiere.length % borderColors.length;
+                    htmlGrid += `
+                        <td>
+                            <div class="timetable-card p-2 text-start shadow-sm" 
+                                 style="border-left-color: ${borderColors[colorIdx]} !important; background-color: ${bgColors[colorIdx]};">
+                                <div class="fw-bold text-dark small" style="font-size: 0.8rem;">${course.matiere.toUpperCase()}</div>
+                                <div class="text-secondary fw-semibold my-1" style="font-size: 0.75rem;">
+                                    <i class="bi bi-person me-1"></i>${course.enseignant}
+                                </div>
+                                <div class="text-muted d-flex justify-content-between" style="font-size: 0.7rem;">
+                                    <span><i class="bi bi-geo-alt me-1"></i>${course.salle}</span>
+                                    <span class="badge bg-white text-dark border shadow-none">${course.type_seance || 'CM'}</span>
+                                </div>
+                            </div>
+                        </td>`;
+                } else {
+                    htmlGrid += `<td class="text-muted opacity-25">—</td>`;
+                }
+            });
+
+            htmlGrid += `</tr>`;
+        });
+
+        tbody.innerHTML = htmlGrid;
+    }
+    </script>
 </body>
 </html>

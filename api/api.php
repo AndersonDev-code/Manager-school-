@@ -190,7 +190,7 @@ case 'create_etudiant':
         // Transaction : on insère dans les 2 tables
         $pdo->beginTransaction();
         try {
-            $hash = password_hash("etudiant123", PASSWORD_DEFAULT); // MDP par défaut
+            $hash = password_hash($input['password'], PASSWORD_DEFAULT); // MDP par défaut
 
             // 1. Insérer dans utilisateurs
             $stmt = $pdo->prepare("
@@ -298,11 +298,11 @@ case 'delete_etudiant':
     case 'create_enseignant':
         if (
             !empty($input['nom'])    && !empty($input['prenom']) &&
-            !empty($input['email'])  && !empty($input['sexe'])
+            !empty($input['email'])  && !empty($input['sexe']) && !empty($input['password'])
         ) {
             $pdo->beginTransaction();
             try {
-                $hash = password_hash("enseignant123", PASSWORD_DEFAULT); // Mot de passe par défaut
+                $hash = password_hash($input['password'], PASSWORD_DEFAULT); // Mot de passe par défaut
 
                 // 1. Insertion dans la table utilisateurs
                 $stmt = $pdo->prepare("

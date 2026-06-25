@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia - Planning Global</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root { --sidebar-width: 260px; --topbar-height: 60px; --bg-light: #f8f9fa; --dark-blue: #1e293b; }
+        body { background-color: var(--bg-light); font-family: 'Segoe UI', sans-serif; }
+        .sidebar { width: var(--sidebar-width); height: 100vh; position: fixed; top: 0; left: 0; background-color: var(--dark-blue); z-index: 1000; }
+        .sidebar .nav-link { color: #94a3b8; padding: 0.8rem 1.5rem; display: flex; align-items: center; border-radius: 8px; margin: 0.2rem 1rem; font-weight: 500; text-decoration: none;}
+        .sidebar .nav-link:hover { color: #fff; background-color: rgba(255, 255, 255, 0.05); }
+        .sidebar .nav-link.active { color: #fff; background-color: #0d6efd; box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2); }
+        .topbar { height: var(--topbar-height); position: fixed; top: 0; right: 0; left: var(--sidebar-width); background-color: #fff; z-index: 999; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .main-content { margin-left: var(--sidebar-width); padding-top: calc(var(--topbar-height) + 20px); padding-left: 30px; padding-right: 30px; min-height: 100vh; }
+        
+        /* Design des blocs horaires */
+        .timetable-card {
+            border-left: 4px solid #0d6efd !important;
+            border: none;
+            border-radius: 6px;
+            background-color: #edf2f9;
+            transition: transform 0.2s;
+        }
+        .timetable-card:hover {
+            transform: scale(1.02);
+        }
+        .time-col {
+            background-color: #f1f5f9;
+            font-weight: bold;
+            color: #475569;
+            width: 120px;
+            text-align: center;
+        }
+        /* Style du loader */
+        #loadingOverlay { display: none; text-align: center; padding: 3rem; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar d-flex flex-column pt-3">
+        <div class="px-4 mb-4 d-flex align-items-center"><span class="text-white fw-bold fs-5">ACADEMIA</span></div>
+        <ul class="nav flex-column mb-auto">
+            <li class="nav-item"><a href="emploi_de_temps.html" class="nav-link active"><i class="bi bi-calendar3 me-3"></i> Emploi du Temps</a></li>
+        </ul>
+
+        <div class="p-3 border-top border-secondary border-opacity-25">
+            <button class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2 py-2 rounded-3" data-bs-toggle="modal" data-bs-target="#modalDeconnexion" >
+                <i class="bi bi-box-arrow-right fs-5"></i>
+                <span class="fw-semibold small">Déconnexion</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="topbar d-flex align-items-center justify-content-between px-4">
+        <div class="d-flex align-items-center gap-2">
+            <label class="small fw-bold text-muted mb-0">Filière / Niveau :</label>
+            <select class="form-select form-select-sm border-0 bg-light fw-bold text-dark" id="filiereFilter" style="width: 250px;">
+                </select>
+        </div>
+        <button class="btn btn-sm btn-dark" onclick="window.print()"><i class="bi bi-printer-fill me-1"></i> Imprimer le PDF</button>
+    </div>
+
+    <div class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h4 class="fw-bold text-dark mb-1">Emploi du Temps Hebdomadaire</h4>
+                <p class="text-muted small mb-0">Visualisation des créneaux de cours pour la section sélectionnée.</p>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+            <div id="loadingOverlay">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p class="text-muted small mt-2 mb-0">Récupération des données du planning...</p>
+            </div>
+
+            <div class="table-responsive" id="tableContainer">
+                <table class="table table-bordered align-middle mb-0 text-center" style="table-layout: fixed; min-width: 900px;">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 130px;">Heures</th>
+                            <th>Lundi</th>
+                            <th>Mardi</th>
+                            <th>Mercredi</th>
+                            <th>Jeudi</th>
+                            <th>Vendredi</th>
+                            <th>Samedi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="timetableBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div id="toast-container"></div>
+
+
+    <div class="modal fade" id="modalDeconnexion" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content shadow-lg border-0">
+                <div class="modal-body text-center py-4 px-4">
+                    <div class="bg-danger bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
+                        <i class="bi bi-box-arrow-right text-danger fs-2"></i>
+                    </div>
+                    <h6 class="fw-bold mb-1">Se déconnecter ?</h6>
+                    <p class="text-muted small mb-4">Vous allez quitter votre session utilisateur.</p>
+                    <div class="d-flex gap-2 justify-content-center">
+                        <button class="btn btn-sm btn-outline-secondary px-3" data-bs-dismiss="modal">Annuler</button>
+                        <button class="btn btn-sm btn-danger px-3" onclick="logout()" title="Deconnexion">
+                            <i class="bi bi-box-arrow-right me-1"></i>Déconnecter
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ─── Configuration de l'API ──────────────────────────────────
+    const API_URL = '/MANAGER-SCHOOL-/api/api.php';
+    let rawEvents = []; 
+
+
+        //Toast
+        function showToast(message, type = 'success') {
+            const icons = { success: 'bi-check-circle-fill', error: 'bi-x-circle-fill', warning: 'bi-exclamation-triangle-fill' };
+            const el = document.createElement('div');
+            el.className = `toast-msg ${type}`;
+            el.innerHTML = `<i class="bi ${icons[type]}"></i> ${message}`;
+            document.getElementById('toast-container').appendChild(el);
+            setTimeout(() => el.remove(), 3500);
+        }
+
+        // ── Déconnexion ─────
+    function logout() {
+        // Masquer le modal Bootstrap proprement
+        const modalEl = document.getElementById('modalDeconnexion');
+        const modalInstance = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+        modalInstance.hide();
+    
+        // Si ta fonction showToast existe, on l'affiche
+        if (typeof showToast === "function") {
+            showToast('Déconnexion en cours...', 'warning');
+        }
+    
+        setTimeout(() => {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'connexion.html';
+        }, 1000);
+    }
+
+
+    // Vos créneaux de référence
+    const timeSlots = [
+        { start: "08:00", end: "10:00", label: "08:00<br><span class='small fw-normal'>10:00</span>" },
+        { start: "10:15", end: "12:15", label: "10:15<br><span class='small fw-normal'>12:15</span>" },
+        { start: "13:00", end: "15:00", label: "13:00<br><span class='small fw-normal'>15:00</span>" },
+        { start: "15:15", end: "17:15", label: "15:15<br><span class='small fw-normal'>17:15</span>" }
+    ];
+
+    const daysOfWeek = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+    const borderColors = ["#0d6efd", "#2ec4b6", "#ff9f1c", "#e71d36", "#9b5de5"];
+    const bgColors     = ["#edf2f9", "#e6f9f7", "#fff6e6", "#ffebee", "#f5edff"];
+
+    document.addEventListener("DOMContentLoaded", () => {
+        fetchTimetableData();
+        document.getElementById("filiereFilter").addEventListener("change", buildGrid);
+    });
+
+    function fetchTimetableData() {
+        document.getElementById("loadingOverlay").style.display = "block";
+        document.getElementById("tableContainer").style.opacity = "0.5";
+
+        fetch(`${API_URL}?action=read_emplois`)
+            .then(res => res.json())
+            .then(data => {
+                rawEvents = data;
+                populateFilterOptions(data);
+                buildGrid();
+            })
+            .catch(err => console.error("Erreur :", err))
+            .finally(() => {
+                document.getElementById("loadingOverlay").style.display = "none";
+                document.getElementById("tableContainer").style.opacity = "1";
+            });
+    }
+
+    function populateFilterOptions(data) {
+        const filterSelect = document.getElementById("filiereFilter");
+        const uniqueSections = [...new Set(data.map(item => `${item.filiere} ${item.niveau}`.trim()))];
+        
+        if(uniqueSections.length === 0) {
+            filterSelect.innerHTML = '<option value="">Aucune classe trouvée</option>';
+            return;
+        }
+        filterSelect.innerHTML = uniqueSections.map(section => 
+            `<option value="${section}">${section}</option>`
+        ).join('');
+    }
+
+    // ─── FONCTION CORRECTRICE DE SÉCURITÉ HORAIRE ─────────────────
+    // Permet de placer "10:00" dans le créneau de "10:15" s'il y a un léger décalage
+    function isCourseInSlot(courseStart, slotStart, slotEnd) {
+        const cStart = courseStart.substring(0, 5); // ex: "10:00"
+        
+        // Si ça commence pile au début ou pendant le créneau, on valide
+        return (cStart >= slotStart && cStart < slotEnd) || 
+               (slotStart >= cStart && slotStart < slotEnd && slotStart.substring(0,2) === cStart.substring(0,2));
+    }
+
+    function buildGrid() {
+        const tbody = document.getElementById("timetableBody");
+        const selectedSection = document.getElementById("filiereFilter").value;
+
+        const filteredEvents = rawEvents.filter(item => {
+            const currentSection = `${item.filiere} ${item.niveau}`.trim();
+            return currentSection === selectedSection;
+        });
+
+        let htmlGrid = "";
+
+        timeSlots.forEach(slot => {
+            htmlGrid += `<tr>`;
+            htmlGrid += `<td class="time-col py-4">${slot.label}</td>`;
+
+            daysOfWeek.forEach(day => {
+                // Recherche tolérante basée sur notre nouvelle fonction
+                const course = filteredEvents.find(e => 
+                    e.jour.trim().toLowerCase() === day.toLowerCase() && 
+                    isCourseInSlot(e.heure_debut, slot.start, slot.end)
+                );
+
+                if (course) {
+                    const colorIdx = course.matiere.length % borderColors.length;
+                    htmlGrid += `
+                        <td>
+                            <div class="timetable-card p-2 text-start shadow-sm" 
+                                 style="border-left-color: ${borderColors[colorIdx]} !important; background-color: ${bgColors[colorIdx]};">
+                                <div class="fw-bold text-dark small" style="font-size: 0.8rem;">${course.matiere.toUpperCase()}</div>
+                                <div class="text-secondary fw-semibold my-1" style="font-size: 0.75rem;">
+                                    <i class="bi bi-person me-1"></i>${course.enseignant}
+                                </div>
+                                <div class="text-muted d-flex justify-content-between" style="font-size: 0.7rem;">
+                                    <span><i class="bi bi-geo-alt me-1"></i>${course.salle}</span>
+                                    <span class="badge bg-white text-dark border shadow-none">${course.type_seance || 'CM'}</span>
+                                </div>
+                            </div>
+                        </td>`;
+                } else {
+                    htmlGrid += `<td class="text-muted opacity-25">—</td>`;
+                }
+            });
+
+            htmlGrid += `</tr>`;
+        });
+
+        tbody.innerHTML = htmlGrid;
+    }
+    </script>
+</body>
+</html>

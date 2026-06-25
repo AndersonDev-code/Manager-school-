@@ -113,7 +113,7 @@ try {
             ':password' => $hash,
             ':nom'      => 'Admin',
             ':prenom'   => 'Principal',
-            ':email'    => 'admin@filiere.com', 
+            ':email'    => 'admin@gmail.com', 
             ':role'     => 'admin'
         ]);
         
